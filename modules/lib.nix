@@ -62,6 +62,12 @@ in {
   flake.lib.hmFor = users: module:
     lib.genAttrs users (_: {imports = [module];});
 
+  flake.lib.mkEnableTrue = description: lib.mkOption {
+    type  = types.bool;
+    default = true;
+    inherit description;
+  };
+
   # Prevents breaking gtk colours by removing the nested ones
   flake.lib.gtkColors = palette:
     lib.concatStrings

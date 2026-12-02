@@ -2,23 +2,31 @@
   paletteOption = config.flake.lib.paletteOption;
   resolvePalette = config.flake.lib.resolvePalette;
   ansiSlots = config.flake.lib.ansiSlots;
+  hmFor = config.flake.lib.hmFor;
+  hmClass = config.flake.modules.homeManager;
 in {
-  flake.modules.nixos.graphical = {
+  flake.modules.nixos.ghostty = {
     config,
     pkgs,
     lib,
     ...
   }: {
-    options.mikoshi.ghostty.palette = paletteOption config.mikoshi.meta.palette;
+    options.mikoshi.ghostty = {
+      palette = paletteOption config.mikoshi.meta.palette;
+      enable = lib.mkEnableOption "ghostty, mikoshi's default terminal";
+    };
 
-    config = lib.mkIf config.mikoshi.graphical.enable {
+    config = lib.mkIf config.mikoshi.ghostty.enable {
       environment.systemPackages = with pkgs; [
         ghostty
       ];
+      home-manager.users = hmFor config.mikoshi.meta.users {
+        imports = [hmClass.ghostty];
+      };
     };
   };
 
-  flake.modules.homeManager.graphical = {
+  flake.modules.homeManager.ghostty = {
     lib,
     pkgs,
     osConfig,

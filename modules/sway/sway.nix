@@ -1,6 +1,7 @@
 {config, ...}: let
   paletteOption = config.flake.lib.paletteOption;
   resolvePalette = config.flake.lib.resolvePalette;
+  mkEnableTrue = config.flake.lib.mkEnableTrue;
   hmFor = config.flake.lib.hmFor;
   hmClass = config.flake.modules.homeManager;
 in {
@@ -154,8 +155,9 @@ in {
     '';
   in {
     options.mikoshi.wm.sway = {
-      enable = lib.mkEnableOption "Sway desktop";
+
       palette = paletteOption config.mikoshi.meta.palette;
+      enable = mkEnableTrue "sway, mikoshi's window manager";
       capsAsCtrl = lib.mkOption {
         type = lib.types.bool;
         default = false;
@@ -169,7 +171,7 @@ in {
       directScanout = lib.mkOption {
         type = lib.types.bool;
         default = false;
-        description = "Allow wlroots direct scanout of fullscreen windows. Off by default; enable if your GPU handles it without flicker.";
+        description = "Allow wlroots direct scanout of fullscreen windows. Off by default; I found this improved performance across all my games, but do check this if you have problems";
       };
     };
     config = lib.mkIf cfg.enable {
@@ -178,7 +180,6 @@ in {
       mikoshi.swaync.enable = lib.mkDefault true;
       mikoshi.lock.enable = lib.mkDefault true;
       mikoshi.regreet.enable = lib.mkDefault true;
-      mikoshi.graphical.enable = lib.mkDefault true;
       mikoshi.appearance.enable = lib.mkDefault true;
       mikoshi.thunar.enable = lib.mkDefault true;
 

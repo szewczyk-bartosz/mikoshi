@@ -1,3 +1,14 @@
+Themes that would look sick on the terminal
+5150 mode 
+Analog heartbeat: phosphor
+Django
+Django reborn again
+Evergreen
+Lumina Canopy Dark
+Lumina Canopy Light
+Nephrite Jade
+Nephrite Forest
+
 add xdg rules for nicer home dir
 
 make the current keyboard layout visible on the waybar 

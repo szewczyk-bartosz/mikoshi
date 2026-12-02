@@ -1,11 +1,13 @@
 {...}: {
-  flake.modules.nixos.graphical = {
+  flake.modules.nixos.fonts = {
     config,
     lib,
     pkgs,
     ...
   }: {
-    config = lib.mkIf config.mikoshi.graphical.enable {
+    options.mikoshi.fonts.enable = lib.mkEnableOption "mikoshi font selection";
+
+    config = lib.mkIf config.mikoshi.fonts.enable {
       fonts = {
         enableDefaultPackages = true;
         packages = with pkgs; [
