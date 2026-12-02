@@ -54,6 +54,7 @@ in {
 
           custom-shader = lib.mkDefault ["${cursorShaders}/cursor_warp.glsl" "${cursorShaders}/ripple_cursor.glsl"];
           custom-shader-animation = lib.mkDefault "always";
+          window-inherit-working-directory = false;
 
           window-padding-x = lib.mkDefault 8;
           window-padding-y = lib.mkDefault 8;
