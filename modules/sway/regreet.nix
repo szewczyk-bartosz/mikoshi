@@ -10,7 +10,7 @@ in {
     ...
   }: let
     cfg = config.programs.regreet;
-    polarity = config.mikoshi.theme.polarity;
+    polarity = config.mikoshi.meta.theme.polarity;
     palette = resolvePalette "mikoshi.regreet" config.mikoshi.regreet.palette polarity;
     # regreet keeps the first <dir>/wayland-sessions/<file> it finds and skips
     # NoDisplay ones, so shadowing sway.desktop leaves only "Sway (UWSM)"
@@ -27,7 +27,7 @@ in {
     '';
   in {
     options.mikoshi.regreet.enable = lib.mkEnableOption "ReGreet login screen";
-    options.mikoshi.regreet.palette = paletteOption config.mikoshi.meta.palette;
+    options.mikoshi.regreet.palette = paletteOption config.mikoshi.meta.theme.palette;
 
     config = lib.mkIf config.mikoshi.regreet.enable {
       services.greetd.settings.default_session.command = greeter;

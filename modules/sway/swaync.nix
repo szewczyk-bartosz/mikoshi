@@ -11,7 +11,7 @@ in {
     ...
   }: {
     options.mikoshi.swaync.enable = lib.mkEnableOption "swaync notification centre";
-    options.mikoshi.swaync.palette = paletteOption config.mikoshi.meta.palette;
+    options.mikoshi.swaync.palette = paletteOption config.mikoshi.meta.theme.palette;
 
     config = lib.mkIf config.mikoshi.swaync.enable {
       home-manager.users = hmFor config.mikoshi.meta.users hmClass.swaync;
@@ -23,7 +23,7 @@ in {
     osConfig,
     ...
   }: let
-    palette = resolvePalette "mikoshi.swaync" osConfig.mikoshi.swaync.palette osConfig.mikoshi.theme.polarity;
+    palette = resolvePalette "mikoshi.swaync" osConfig.mikoshi.swaync.palette osConfig.mikoshi.meta.theme.polarity;
   in {
     home.packages = [pkgs.libnotify];
 

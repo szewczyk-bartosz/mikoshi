@@ -12,7 +12,7 @@ in {
     ...
   }: let
     cfg = config.mikoshi.wm.sway;
-    palette = resolvePalette "mikoshi.wm.sway" config.mikoshi.wm.sway.palette config.mikoshi.theme.polarity;
+    palette = resolvePalette "mikoshi.wm.sway" config.mikoshi.wm.sway.palette config.mikoshi.meta.theme.polarity;
     altTabDaemon = pkgs.writers.writePython3Bin "mikoshiAltTabDaemon" {libraries = [pkgs.python3Packages.i3ipc];} ''
       import i3ipc
       import os
@@ -156,7 +156,7 @@ in {
   in {
     options.mikoshi.wm.sway = {
 
-      palette = paletteOption config.mikoshi.meta.palette;
+      palette = paletteOption config.mikoshi.meta.theme.palette;
       enable = mkEnableTrue "sway, mikoshi's window manager";
       capsAsCtrl = lib.mkOption {
         type = lib.types.bool;
@@ -294,7 +294,7 @@ in {
     osConfig,
     ...
   }: let
-    palette = resolvePalette "mikoshi.wm.sway" osConfig.mikoshi.wm.sway.palette osConfig.mikoshi.theme.polarity;
+    palette = resolvePalette "mikoshi.wm.sway" osConfig.mikoshi.wm.sway.palette osConfig.mikoshi.meta.theme.polarity;
     # $mod+N switches desktop N on every monitor, $mod+Shift+N sends the
     # focused window to desktop N on this monitor; 0 is desktop 10
     workspaceBinds = lib.concatMapStrings (n: let

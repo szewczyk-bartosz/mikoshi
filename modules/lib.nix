@@ -83,8 +83,8 @@ in {
     mkOption {
       type = paletteSetType;
       default = global;
-      defaultText = literalExpression "config.mikoshi.meta.palette";
-      description = "Palette for this module. Defaults to the global palette; may define only one polarity, but must define the one mikoshi.theme.polarity selects.";
+      defaultText = literalExpression "config.mikoshi.meta.theme.palette";
+      description = "Palette for this module. Defaults to the global palette; may define only one polarity, but must define the one mikoshi.meta.theme.polarity selects.";
     };
 
   flake.lib.resolvePalette = where: set: polarity: let
@@ -93,7 +93,7 @@ in {
     if set.${polarity} or null != null
     then set.${polarity}
     else
-      throw "mikoshi: ${where} palette has no '${polarity}' variant, but mikoshi.theme.polarity = \"${polarity}\" (defined: ${
+      throw "mikoshi: ${where} palette has no '${polarity}' variant, but mikoshi.meta.theme.polarity = \"${polarity}\" (defined: ${
         if defined == []
         then "none"
         else lib.concatStringsSep ", " defined

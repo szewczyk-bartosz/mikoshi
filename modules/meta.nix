@@ -20,11 +20,14 @@ in {
             defaultText = lib.literalExpression "import ./_palette.nix";
             description = ''
               Global palette set. Every themed module's own `palette` option
-              defaults to this. mikoshi.theme.polarity picks the variant used, and
+              defaults to this. mikoshi.meta.theme.polarity picks the variant used, and
               still drives the icon theme and GTK colour scheme on its own.
             '';
           };
         };
+        system = {
+          base = lib.mkEnableOption "mikoshi base system setup (networking, audio, locale, garbage collection)";
+          };
         users = lib.mkOption {
           type = lib.types.listOf lib.types.str;
           description = "Users to configure via home-manager on this host";

@@ -12,7 +12,7 @@ in {
     ...
   }: {
     options.mikoshi.ghostty = {
-      palette = paletteOption config.mikoshi.meta.palette;
+      palette = paletteOption config.mikoshi.meta.theme.palette;
       enable = lib.mkEnableOption "ghostty, mikoshi's default terminal";
     };
 
@@ -32,7 +32,7 @@ in {
     osConfig,
     ...
   }: let
-    polarity = osConfig.mikoshi.theme.polarity;
+    polarity = osConfig.mikoshi.meta.theme.polarity;
     p = resolvePalette "mikoshi.ghostty" osConfig.mikoshi.ghostty.palette polarity;
     t = p.terminal;
     # 0-7 normal, 8-15 bright

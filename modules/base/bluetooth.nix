@@ -12,7 +12,11 @@ in {
     cfg = config.mikoshi.bluetooth;
   in {
     options.mikoshi.bluetooth = {
-      enable = lib.mkEnableOption "bluetooth via blueman with blueman-applet on tray";
+      enable = lib.mkOption {
+        type = lib.types.bool;
+        default = config.mikoshi.meta.system.base;
+        description = "bluetooth setup";
+      };
     };
 
     config = lib.mkIf cfg.enable {

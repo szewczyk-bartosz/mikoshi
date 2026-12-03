@@ -12,7 +12,7 @@ in {
     ...
   }: {
     options.mikoshi.appearance.enable = lib.mkEnableOption "GTK, Qt, icon, cursor and font theming";
-    options.mikoshi.appearance.palette = paletteOption config.mikoshi.meta.palette;
+    options.mikoshi.appearance.palette = paletteOption config.mikoshi.meta.theme.palette;
 
     config = lib.mkIf config.mikoshi.appearance.enable {
       home-manager.users = hmFor config.mikoshi.meta.users hmClass.appearance;
@@ -31,7 +31,7 @@ in {
     osConfig,
     ...
   }: let
-    polarity = osConfig.mikoshi.theme.polarity;
+    polarity = osConfig.mikoshi.meta.theme.polarity;
     palette = resolvePalette "mikoshi.appearance" osConfig.mikoshi.appearance.palette polarity;
     iconTheme = "WhiteSur-${polarity}";
     qtctSettings = {

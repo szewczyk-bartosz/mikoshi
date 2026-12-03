@@ -15,7 +15,7 @@ in {
   in {
     options.mikoshi.waybar = {
       enable = lib.mkEnableOption "waybar status bar";
-      palette = paletteOption config.mikoshi.meta.palette;
+      palette = paletteOption config.mikoshi.meta.theme.palette;
 
       battery.enable = lib.mkEnableOption "waybar battery tray icon";
 
@@ -38,7 +38,7 @@ in {
     osConfig,
     ...
   }: let
-    palette = resolvePalette "mikoshi.waybar" osConfig.mikoshi.waybar.palette osConfig.mikoshi.theme.polarity;
+    palette = resolvePalette "mikoshi.waybar" osConfig.mikoshi.waybar.palette osConfig.mikoshi.meta.theme.polarity;
     # sway drops empty hidden workspaces, so sway/workspaces differs per monitor;
     # derive desktops from workspace names instead so every bar looks the same
     desktops = pkgs.writeShellApplication {

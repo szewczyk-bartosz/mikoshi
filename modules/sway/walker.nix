@@ -15,7 +15,7 @@ in {
   in {
     options.mikoshi.walker = {
       enable = lib.mkEnableOption "Walker launcher";
-      palette = paletteOption config.mikoshi.meta.palette;
+      palette = paletteOption config.mikoshi.meta.theme.palette;
     };
     config = lib.mkIf cfg.enable {
       home-manager.users = hmFor config.mikoshi.meta.users hmClass.walker;
@@ -29,7 +29,7 @@ in {
   };
 
   flake.modules.homeManager.walker = {osConfig, ...}: let
-    palette = resolvePalette "mikoshi.walker" osConfig.mikoshi.walker.palette osConfig.mikoshi.theme.polarity;
+    palette = resolvePalette "mikoshi.walker" osConfig.mikoshi.walker.palette osConfig.mikoshi.meta.theme.polarity;
     sessionUnit = {
       After = ["graphical-session.target"];
       PartOf = ["graphical-session.target"];
