@@ -4,7 +4,13 @@
     lib,
     ...
   }: {
-    options.mikoshi.audio.enable = lib.mkEnableOption "mikoshi audio setup";
+    options.mikoshi.audio = {
+      enable = lib.mkOption {
+        type = lib.types.bool;
+        default = config.mikoshi.meta.system.base;
+        description = "Audio setup";
+      };
+    };
     config = lib.mkIf config.mikoshi.audio.enable {
       services.pipewire = {
         enable = lib.mkDefault true;
