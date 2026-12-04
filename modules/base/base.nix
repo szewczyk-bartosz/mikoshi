@@ -4,14 +4,15 @@
   ...
 }: let
   hmFor = config.flake.lib.hmFor;
-  cfg = config.mikoshi.base;
   hmClass = config.flake.modules.homeManager;
 in {
   flake.modules.nixos.base = {
     config,
     lib,
     ...
-  }: {
+  }: let
+    cfg = config.mikoshi.base;
+  in {
     options.mikoshi.base = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -20,8 +21,8 @@ in {
       };
     };
 
+    imports = [inputs.home-manager.nixosModules.home-manager];
     config = {
-      imports = [inputs.home-manager.nixosModules.home-manager];
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
       home-manager.users = hmFor config.mikoshi.meta.users hmClass.base;
