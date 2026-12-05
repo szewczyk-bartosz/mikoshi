@@ -3,6 +3,7 @@
   resolvePalette = config.flake.lib.resolvePalette;
   ansiSlots = config.flake.lib.ansiSlots;
   hmFor = config.flake.lib.hmFor;
+  mkEnableTrue = config.flake.lib.mkEnableTrue;
   hmClass = config.flake.modules.homeManager;
 in {
   flake.modules.nixos.ghostty = {
@@ -13,7 +14,7 @@ in {
   }: {
     options.mikoshi.ghostty = {
       palette = paletteOption config.mikoshi.meta.theme.palette;
-      enable = lib.mkEnableOption "ghostty, mikoshi's default terminal";
+      enable = mkEnableTrue "ghostty, mikoshi's default terminal";
     };
 
     config = lib.mkIf config.mikoshi.ghostty.enable {
