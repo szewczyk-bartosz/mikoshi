@@ -75,6 +75,7 @@ in {
       '';
   in {
     home.pointerCursor = {
+      enable = true;
       name = "WhiteSur-cursors";
       package = pkgs.whitesur-cursors;
       size = 24;

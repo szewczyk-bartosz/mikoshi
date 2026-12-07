@@ -32,7 +32,7 @@ in {
     config = lib.mkIf config.mikoshi.regreet.enable {
       services.greetd.settings.default_session.command = greeter;
 
-      programs.regreet = {
+      services.displayManage.regreet = {
         enable = true;
         # the default `-m extend` spans all outputs in cage's own order, cutting
         # the greeter across monitors; keep it on one

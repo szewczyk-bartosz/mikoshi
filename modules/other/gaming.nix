@@ -20,8 +20,10 @@
       programs.steam.enable = true;
       programs.gamemode.enable = true;
 
-      services.scx.enable = true;
-      services.scx.scheduler = "scx_bpfland";
+      services.scx-loader = {
+        enable = true;
+        config.default_sched = "scx_bpfland";
+      };
 
       environment.systemPackages = with pkgs; [
         protonup-qt
