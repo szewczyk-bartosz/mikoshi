@@ -17,7 +17,7 @@ in {
       enable = lib.mkOption {
         type = lib.types.bool;
         default = true;
-        description = " home-manager settings, nix experimental-features, locale, timezone, just provides some defaults";
+        description = "DO NOT TURN THIS OFF UNLESS YOU PROVIDE YOUR OWN HOME-MANAGER: home-manager and its settings, nix experimental-features, locale, timezone, just provides some defaults";
       };
     };
 
