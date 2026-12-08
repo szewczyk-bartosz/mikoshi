@@ -10,6 +10,11 @@
     ./completion.nix
     ./git.nix
     ./lsp.nix
+    ./debug.nix
+    ./test.nix
+    ./problems.nix
+    ./todo.nix
+    ./search.nix
     ./lang/nix.nix
     ./lang/rust.nix
     ./lang/python.nix

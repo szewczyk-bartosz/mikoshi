@@ -17,7 +17,32 @@
     expandtab = true;
     ignorecase = true;
     smartcase = true;
+    # folds from treesitter where there's a parser (below), else from indent;
+    # all open to start with, and folded lines keep their colours
+    foldmethod = "indent";
+    foldlevel = 99;
+    foldtext = "";
   };
+
+  autoCmd = [
+    {
+      # fold options belong to the window, so set them where the buffer is shown
+      event = ["FileType" "BufWinEnter"];
+      callback = lib.nixvim.mkRaw ''
+        function(args)
+          if args.buf ~= vim.api.nvim_get_current_buf() then
+            return
+          end
+          if vim.treesitter.get_parser(args.buf, nil, { error = false }) then
+            vim.wo[0][0].foldmethod = "expr"
+            vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+          else
+            vim.wo[0][0].foldmethod = "indent"
+          end
+        end
+      '';
+    }
+  ];
 
   clipboard = {
     register = "unnamedplus";

@@ -33,6 +33,24 @@ in {
         end
       '';
     }
+    # a starting server's progress (rust-analyzer indexing, ...) in one
+    # notification that updates in place
+    {
+      event = "LspProgress";
+      callback = mkRaw ''
+        function(args)
+          local spinner = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
+          vim.notify(vim.lsp.status(), vim.log.levels.INFO, {
+            id = "lsp_progress",
+            title = "LSP",
+            opts = function(notif)
+              notif.icon = args.data.params.value.kind == "end" and " "
+                or spinner[math.floor(vim.uv.hrtime() / (1e6 * 80)) % #spinner + 1]
+            end,
+          })
+        end
+      '';
+    }
     # neovim turns inlay hints off for a buffer when its last server detaches
     # (as on a restart), and a new server doesn't turn them back on
     {
@@ -47,6 +65,8 @@ in {
 
   extraConfigLua = ''
     vim.lsp.inlay_hint.enable(true)
+    -- rust-analyzer's Run / Debug above main and tests, and the like
+    vim.lsp.codelens.enable(true)
     vim.g.direnv_last_path = vim.env.PATH
   '';
 
@@ -105,6 +125,8 @@ in {
     (lua ["n" "x"] "<leader>cf" "require('conform').format()" "Format")
     (lua "n" "<leader>uf" (toggle "vim.g.disable_autoformat" "everywhere") "Toggle format on save")
     (lua "n" "<leader>uF" (toggle "vim.b.disable_autoformat" "for this buffer") "Toggle format on save (buffer)")
-    (lua "n" "<leader>uh" "vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())" "Toggle inlay hints")
+    (lua ["n" "x"] "<leader>cc" "vim.lsp.codelens.run()" "Run code lens")
+    (lua "n" "<leader>cC" "vim.lsp.codelens.enable(true, { bufnr = 0 })" "Refresh code lens")
+    (lua "n" "<leader>uh""vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())" "Toggle inlay hints")
   ];
 }

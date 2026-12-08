@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: {
   plugins.treesitter.grammarPackages = [config.plugins.treesitter.package.builtGrammars.rust];
@@ -19,7 +20,14 @@
   # a devshell's rust-analyzer matches its rustc, so it wins
   dependencies.rust-analyzer.packageFallback = true;
 
-  # rust-analyzer's grouped code actions, in Rust buffers only
+  # rustaceanvim finds codelldb on PATH and loads cargo's debug targets into
+  # nvim-dap, so :RustLsp debuggables starts a session straight away
+  extraPackagesAfter = [pkgs.vscode-extensions.vadimcn.vscode-lldb.adapter];
+
+  # rustaceanvim's own adapter, which runs tests through cargo
+  plugins.neotest.settings.adapters = ["require('rustaceanvim.neotest')"];
+
+  # rust-analyzer's grouped code actions and cargo's debug targets, in Rust buffers only
   autoCmd = [
     {
       event = "FileType";
@@ -28,6 +36,8 @@
         function(args)
           vim.keymap.set("n", "<leader>cR", function() vim.cmd.RustLsp("codeAction") end,
             { buffer = args.buf, desc = "Code action (Rust)" })
+          vim.keymap.set("n", "<leader>dr", function() vim.cmd.RustLsp("debuggables") end,
+            { buffer = args.buf, desc = "Debuggables (Rust)" })
         end
       '';
     }

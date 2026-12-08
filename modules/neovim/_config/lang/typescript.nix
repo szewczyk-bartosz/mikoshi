@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }: let
@@ -10,6 +11,24 @@
     functionLikeReturnTypes.enabled = true;
     enumMemberValues.enabled = true;
   };
+  # run the current file in node (which runs .ts itself from node 23.6), or
+  # attach to one started with --inspect
+  node = [
+    {
+      type = "pwa-node";
+      request = "launch";
+      name = "Launch file";
+      program = "\${file}";
+      cwd = "\${workspaceFolder}";
+    }
+    {
+      type = "pwa-node";
+      request = "attach";
+      name = "Attach to process";
+      processId = lib.nixvim.mkRaw "require('dap.utils').pick_process";
+      cwd = "\${workspaceFolder}";
+    }
+  ];
 in {
   plugins.treesitter.grammarPackages = with config.plugins.treesitter.package.builtGrammars; [
     typescript
@@ -66,5 +85,27 @@ in {
       typescriptreact = web;
     };
   };
-  extraPackagesAfter = [pkgs.prettier];
+
+  # vscode-js-debug for node and vitest; the program runs in the project's node
+  plugins.dap = {
+    adapters.servers.pwa-node = {
+      host = "localhost";
+      port = "\${port}";
+      executable = {
+        command = "js-debug";
+        args = ["\${port}"];
+      };
+    };
+    configurations = {
+      javascript = node;
+      javascriptreact = node;
+      typescript = node;
+      typescriptreact = node;
+    };
+  };
+  # after the project's own tools on PATH
+  extraPackagesAfter = [pkgs.prettier pkgs.vscode-js-debug];
+
+  # vitest from the project's node_modules
+  plugins.neotest.adapters.vitest.enable = true;
 }

@@ -141,6 +141,32 @@
     MiniStatuslineModeReplace = mode t.normal.red;
     MiniStatuslineModeCommand = mode t.normal.yellow;
     MiniStatuslineModeOther = mode t.normal.cyan;
+    # debugger and tests: diagnostics colours only
+    DapBreakpoint.link = "DiagnosticError";
+    DapBreakpointCondition.link = "DiagnosticError";
+    DapBreakpointRejected.link = "DiagnosticHint";
+    DapLogPoint.link = "DiagnosticInfo";
+    DapStopped.link = "DiagnosticWarn";
+    DapStoppedLine.bg = mix p.warning p.base 0.15;
+    NvimDapViewThreadStopped.link = "DapStopped";
+    NeotestPassed.link = "DiagnosticOk";
+    NeotestFailed.link = "DiagnosticError";
+    NeotestRunning.link = "DiagnosticWarn";
+    NeotestSkipped.link = "DiagnosticInfo";
+    NeotestWatching.link = "DiagnosticInfo";
+    NeotestTarget.link = "CursorLineNr";
+    NeotestAdapterName.link = "Title";
+    NeotestNamespace.link = "Title";
+    NeotestFile.link = "Directory";
+    NeotestDir.link = "Directory";
+    NeotestIndent.link = "NonText";
+    NeotestExpandMarker.link = "NonText";
+    NeotestWinSelect.link = "CurSearch";
+    NeotestMarked.link = "CursorLineNr";
+    NeotestBorder.link = "FloatBorder";
+    GrugFarResultsAddIndicator.link = "Added";
+    GrugFarResultsChangeIndicator.link = "Changed";
+    GrugFarResultsRemoveIndicator.link = "Removed";
   };
 
   groups =

@@ -69,6 +69,8 @@ in {
       picker.enabled = true;
       indent.enabled = true;
       notifier.enabled = true;
+      # highlights other uses of the symbol under the cursor
+      words.enabled = true;
       lazygit.enabled = true;
       terminal = {
         enabled = true;
@@ -90,11 +92,32 @@ in {
         end
       '';
     }
+    # moving or renaming files in oil asks the language servers for edits
+    # (updated imports, Rust's mod lines); they're left unsaved, :wa saves them
+    {
+      event = "User";
+      pattern = "OilActionsPost";
+      callback = mkRaw ''
+        function(args)
+          for _, action in ipairs(args.data.actions) do
+            if action.type == "move" then
+              local from = action.src_url:gsub("^oil://", "")
+              local to = action.dest_url:gsub("^oil://", "")
+              Snacks.rename.on_rename_file(from, to)
+            end
+          end
+        end
+      '';
+    }
   ];
 
   plugins.oil = {
     enable = true;
-    settings.default_file_explorer = true;
+    settings = {
+      default_file_explorer = true;
+      # snacks sends these instead (above), so they don't get applied twice
+      lsp_file_methods.enabled = false;
+    };
   };
 
   plugins.mini-icons = {
@@ -116,6 +139,9 @@ in {
       update_n_lines = "gsn";
     };
   };
+
+  # breadcrumbs in the winbar
+  plugins.dropbar.enable = true;
 
   plugins.flash.enable = true;
   plugins.nvim-autopairs.enable = true;
@@ -139,12 +165,15 @@ in {
       }) {
         b = "buffer";
         c = "code";
+        d = "debug";
         f = "file/find";
         g = "git";
         gh = "hunks";
         s = "search";
+        t = "test";
         u = "ui";
         w = "windows";
+        x = "diagnostics/quickfix";
       };
   };
 
@@ -166,15 +195,22 @@ in {
     (lua "n" "<leader>sh" "Snacks.picker.help()" "Help pages")
     (lua "n" "<leader>sk" "Snacks.picker.keymaps()" "Keymaps")
     (lua "n" "<leader>sR" "Snacks.picker.resume()" "Resume last picker")
+    (lua "n" "<leader>su" "Snacks.picker.undo()" "Undo history")
     (lua "n" "<leader>ss" "Snacks.picker.lsp_symbols()" "Document symbols")
     (lua "n" "<leader>sS" "Snacks.picker.lsp_workspace_symbols()" "Workspace symbols")
     (lua "n" "<leader>sd" "Snacks.picker.diagnostics()" "Workspace diagnostics")
     (lua "n" "<leader>sD" "Snacks.picker.diagnostics_buffer()" "Buffer diagnostics")
     (lua "n" "<leader>bd" "Snacks.bufdelete()" "Delete buffer")
+    (lua "n" "]]" "Snacks.words.jump(vim.v.count1)" "Next reference")
+    (lua "n" "[[" "Snacks.words.jump(-vim.v.count1)" "Previous reference")
 
     (bind "n" "-" "<Cmd>Oil<CR>" "Open parent directory")
     (lua "n" "<leader>e" "require('oil').toggle_float()" "Explorer (oil)")
     (bind "n" "<leader>cs" "<Cmd>AerialToggle<CR>" "Symbol outline")
+    # dropbar's own suggested keys
+    (lua "n" "<leader>;" "require('dropbar.api').pick()" "Pick symbol in winbar")
+    (lua "n" "[;" "require('dropbar.api').goto_context_start()" "Start of current context")
+    (lua "n" "];" "require('dropbar.api').select_next_context()" "Select next context")
 
     # terminals send <C-/> as <C-_>
     (lua ["n" "t"] "<C-/>" "Snacks.terminal.toggle()" "Terminal")
