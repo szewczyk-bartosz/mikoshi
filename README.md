@@ -64,8 +64,6 @@ Everything shares the same colours: windows, bar, launcher, notifications, lock 
 mikoshi.theme.polarity = "light";
 ```
 
-Neovim is the one exception for now and uses its built-in colours.
-
 ### Custom palettes
 
 Bring your own colours with `mikoshi.meta.palette`. You only need to define the mode you use (dark or light). If a colour is missing, or the mode you've selected isn't defined, your build fails with an error saying what's missing.
@@ -184,31 +182,78 @@ Set any of these in your own config and your value wins.
 
 Neovim, set as your editor and aliased to `vi` and `vim`. Leader is **Space**, and a popup shows the available keys as you type. Try it without installing anything: `nix run github:szewczyk-bartosz/mikoshi#neovim`.
 
-It comes with a fuzzy picker for files, text and symbols, [oil](https://github.com/stevearc/oil.nvim) for editing a directory like a buffer, a symbol outline, autocompletion with snippets, git integration (including lazygit in a floating terminal) and a start screen. Language support, with completion, highlighting and go-to-definition, is included for **Nix**.
+It comes with a fuzzy picker for files, text and symbols, [oil](https://github.com/stevearc/oil.nvim) for editing a directory like a buffer, a symbol outline, autocompletion with snippets, git integration (including lazygit in a floating terminal) and a start screen. Language support is included for **Nix, Rust, Python, TypeScript/React, JavaScript and Astro**, plus JSON, YAML, TOML, HTML, CSS and Markdown: highlighting, completion, go-to-definition, lint warnings, type hints inline, and formatting on save.
 
-For NixOS option completion from any directory, point `mikoshi.neovim.nixdFlake` at your own flake.
+| Language | Tools |
+|---|---|
+| Nix | nixd, alejandra, statix, deadnix |
+| Rust | rust-analyzer (with clippy) through rustaceanvim, crates.nvim for `Cargo.toml` |
+| Python | basedpyright, ruff |
+| TypeScript, JavaScript | vtsls, eslint (fixes applied on save), Tailwind CSS, prettier or biome |
+| Astro | astro-ls, prettier |
+| JSON, YAML, TOML, HTML, CSS | jsonls and yamlls with SchemaStore, taplo, html, cssls, prettier |
+
+Inside a project with a `.envrc`, the editor loads it through direnv, so the project's own language servers, formatters, TypeScript and Python virtualenv are used, with the editor's copies only as a fallback. Prettier only formats on save in projects that use it (a prettier config, or prettier in `node_modules`); `<leader>cf` uses it anywhere. Add `.direnv` to the project's `.gitignore`, or Tailwind will look through everything it links to and take about a minute to start.
+
+It also works as an IDE: a debugger, a test runner with results in the sign column, a problems list, project-wide search and replace, breadcrumbs, TODO comments, changeset and file-history review, code lens (rust-analyzer's Run / Debug above `main` and tests), an undo-history picker, and folding. Moving or renaming a file in oil updates the imports that point at it, and the edited files are left open for you to save with `:wa`. A starting language server shows its progress in a notification.
+
+| Language | Debugger | Tests |
+|---|---|---|
+| Rust | codelldb; `<leader>dr` lists cargo's binaries and tests to debug | cargo, through rustaceanvim |
+| Python | debugpy, running your program with the project's Python (`$VIRTUAL_ENV`, `.venv`, or the devshell's) | pytest, from the project |
+| TypeScript, JavaScript | vscode-js-debug: run the current file in node, or attach to a node process | Vitest, from `node_modules` |
+
+For NixOS and home-manager option completion from any directory, point `mikoshi.neovim.nixdFlake` at your own flake. Set `mikoshi.neovim.jkEscape = true` to leave insert mode by typing `jk`.
 
 | Key | Action |
 |---|---|
-| `jk` (insert) | Escape |
 | `s` / `S` | Jump anywhere on screen / to a syntax node |
-| `<leader>ff` `fg` `fo` `fb` | Find files / search in files / recent files / open buffers |
-| `<leader>fr` `fh` `ft` | Resume the last search / help / every picker |
-| `<leader>fs` / `<leader>fS` | Symbols in this file / in the whole project |
+| `r` / `R` (after an operator) | Act on a far-away spot / syntax node, then jump back |
+| `<C-s>` (while searching with `/`) | Turn jump labels on or off |
+| `<leader><space>` / `<leader>ff`, `<leader>fr` | Find files, recent files |
+| `<leader>,` / `<leader>fb` | Open buffers |
+| `<leader>/` / `<leader>sg`, `<leader>sw` | Search in files, search for the word under the cursor |
+| `<leader>sh` `sk` `sR` | Help pages / keymaps / resume the last search |
+| `<leader>ss` / `<leader>sS` | Symbols in this file / in the whole project |
+| `<leader>sd` / `<leader>sD` | Diagnostics in the project / in this file |
+| `<leader>sr` | Search and replace across the project (the word under the cursor, or the selection) |
+| `<leader>st` / `<leader>sT`, `]t` / `[t` | TODO comments / only TODO, FIX and FIXME; next / previous one |
+| `<leader>su` | Undo history |
+| `<leader>xx` / `<leader>xX` | Problems list: diagnostics in the project / in this file |
+| `<leader>xQ` `xL` `xt` | Quickfix list / location list / TODO comments, in the problems list |
 | `-` / `<leader>e` | Edit the current file's directory, in place / in a floating window |
-| `<leader>o` | Symbol outline |
-| `<leader>bq` | Close buffer |
-| `<F12>` / `<leader>gg` | Floating terminal / lazygit |
+| `<leader>cs`, `<leader>cd` | Symbol outline, diagnostics on this line |
+| `<leader>cf` | Format the file, or the selection |
+| `<leader>cR` (Rust) | rust-analyzer's code actions |
+| `<leader>cc` / `<leader>cC` | Run the code lens on this line / refresh them |
+| `<leader>;`, `[;` / `];` | Pick a symbol from the breadcrumbs; start of the current scope / select the next one |
+| `]]` / `[[` | Next / previous use of the symbol under the cursor |
+| `zc` `zo` `za`, `zM` / `zR` | Close / open / toggle a fold, close / open all |
+| `<leader>uf` / `<leader>uF`, `<leader>uh` | Format on save on or off everywhere / in this buffer, inline type hints on or off |
+| `<C-/>` / `<leader>ft`, `<leader>gg` | Floating terminal, lazygit |
 | `<C-h/j/k/l>` | Move between splits, and between tmux panes |
-| `<leader>sh` / `<leader>sv` | Split horizontally / vertically |
+| `<leader>-` / `<leader>\|`, `<leader>wd` | Split below / right, close window |
+| `[b` / `]b`, `<leader>bb`, `<leader>bd` | Previous / next buffer, other buffer, close buffer |
 | `gd` `K` `grn` `gra` | Definition / hover / rename / code action |
 | `grr` `gri` `grt` `gO` | References / implementations / type definition / symbols |
 | `]d` / `[d`, `<C-s>` (insert) | Next / previous diagnostic, signature help |
 | `gcc`, `gc` + motion | Comment out |
 | `gsa` `gsd` `gsr` | Add / delete / replace surrounding brackets or quotes |
-| `]c` / `[c`, `<leader>gs` `gu` `gr` `gp` `gb` | Next / previous change; stage / undo stage / reset / preview / blame |
-| `<leader>gS` `gR`, `gdd` `gdp`, `gtb` `gtd` | Stage / reset file; diff file / project; toggle line blame / deleted lines |
-| `]x` / `[x`, `<leader>gco` `gct` `gcb` `gcn` | Next / previous merge conflict; ours / theirs / both / none |
+| `<CR>`, `<C-n>` / `<C-p>`, `<C-e>`, `<Tab>` | Completion: accept, next / previous, close, next snippet field |
+| `<leader>gs` `gl` `gb` | Git status / log / history of this line |
+| `]h` / `[h` | Next / previous change |
+| `<leader>ghs` `ghr` `ghu`, `ghS` `ghR` | Stage / reset / unstage a change, stage / reset the whole file |
+| `<leader>ghp` `ghb` `ghd` | Preview a change / blame this line / diff the file |
+| `]x` / `[x`, `co` `ct` `cb` `c0` | Next / previous merge conflict; ours / theirs / both / none |
+| `<leader>gd` / `<leader>gD` | Review uncommitted changes / everything since the default branch |
+| `<leader>gf` / `<leader>gF` | History of this file / of the whole repository |
+| `<leader>db` / `<leader>dB` | Debug: toggle a breakpoint / set a conditional one |
+| `<leader>dc` / `<leader>dC`, `<leader>dl` | Start or continue / run to the cursor, run the last session again |
+| `<leader>di` `dO` `do`, `<leader>dt` | Step into / over / out, stop |
+| `<leader>de`, `<leader>du`, `<leader>dr` | Evaluate the expression under the cursor or the selection, show or hide the debugger panels, REPL (Rust: pick what to debug) |
+| `<leader>tr` / `<leader>tt` / `<leader>tT` | Tests: run the nearest / this file's / every test file |
+| `<leader>td`, `<leader>tl`, `<leader>tS` | Debug the nearest test, run the last again, stop |
+| `<leader>ts` / `<leader>to` | Show or hide the test summary / output |
 
 On the start screen: `f` find file, `r` recent files, `g` search in files.
 
