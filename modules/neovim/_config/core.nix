@@ -12,6 +12,8 @@
     number = true;
     # always there, so git and diagnostic signs don't shift the text when they appear
     signcolumn = "yes";
+    swapfile = false; # no more E325
+    undofile = true;
     tabstop = 4;
     shiftwidth = 4;
     expandtab = true;
@@ -41,6 +43,10 @@
           end
         end
       '';
+    }
+    {
+      event = ["FocusGained" "TermClose" "TermLeave"];
+      command = "checktime";
     }
   ];
 
