@@ -3,7 +3,7 @@
   config,
   ...
 }: let
-  mkEnableTrue = config.flake.lib.mkEnableTrue;
+  inherit (config.flake.lib) mkEnableTrue paletteOption;
   nixvimModule = config.flake.modules.nixvim.neovim;
   nixvimConfigurations = config.flake.nixvimConfigurations;
 in {
@@ -16,7 +16,10 @@ in {
     checks.enable = true;
   };
 
-  flake.modules.nixvim.neovim = ./_config;
+  flake.modules.nixvim.neovim = {
+    imports = [./_config];
+    _module.args.mikoshiLib = config.flake.lib;
+  };
 
   perSystem = {system, ...}: {
     nixvimConfigurations.neovim = inputs.nixvim.lib.evalNixvim {
@@ -38,7 +41,8 @@ in {
         {
           mikoshi = {
             hostName = config.networking.hostName;
-            inherit (cfg) jkEscape nixdFlake;
+            inherit (cfg) jkEscape nixdFlake palette;
+            polarity = config.mikoshi.meta.theme.polarity;
           };
         }
       ];
@@ -47,6 +51,7 @@ in {
     options.mikoshi.neovim = {
       enable = mkEnableTrue "Neovim, set as the default editor and aliased to vi and vim";
       jkEscape = lib.mkEnableOption "jk in insert mode as Escape";
+      palette = paletteOption config.mikoshi.meta.theme.palette;
       nixdFlake = lib.mkOption {
         type = lib.types.nullOr lib.types.str;
         default = null;

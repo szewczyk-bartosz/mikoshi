@@ -10,6 +10,8 @@
 
   opts = {
     number = true;
+    # always there, so git and diagnostic signs don't shift the text when they appear
+    signcolumn = "yes";
     tabstop = 4;
     shiftwidth = 4;
     expandtab = true;

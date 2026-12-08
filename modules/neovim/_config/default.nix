@@ -1,6 +1,11 @@
-{lib, ...}: {
+{
+  lib,
+  mikoshiLib,
+  ...
+}: {
   imports = [
     ./core.nix
+    ./colourscheme.nix
     ./ui.nix
     ./completion.nix
     ./git.nix
@@ -31,6 +36,16 @@
       type = lib.types.nullOr lib.types.str;
       default = null;
       description = "Flake nixd reads options from. null uses the flake in the directory nvim was opened in.";
+    };
+    palette = lib.mkOption {
+      type = mikoshiLib.paletteSetType;
+      default = import ../../../palettes/purple-dream.nix;
+      description = "Palette set the colourscheme is generated from.";
+    };
+    polarity = lib.mkOption {
+      type = lib.types.enum ["dark" "light"];
+      default = "dark";
+      description = "Which variant of the palette to use.";
     };
   };
 }

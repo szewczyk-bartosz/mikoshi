@@ -43,6 +43,23 @@
     danger = "#c2414f";
     warning = "#a0701a";
     highlight = "#ddd6ee";
+    # catppuccin latte's colours, darkened to 4.5:1 on base (type to 6:1, to
+    # stay apart from constant); comment and punctuation stay quieter
+    code = {
+      attribute = "#bf4802";
+      constant = "#bf4802";
+      escape = "#b34398";
+      function = "#1c64f3";
+      macro = "#b34398";
+      member = "#5364d6";
+      module = "#9e6103";
+      operator = "#0676a5";
+      parameter = "#d02e42";
+      string = "#228003";
+      tag = "#1c64f3";
+      tagAttribute = "#9e6103";
+      type = "#845000";
+    };
     terminal = {
       normal = {
         black = "#1b1623";
