@@ -64,7 +64,7 @@ Everything shares the same colours: windows, bar, launcher, notifications, lock 
 mikoshi.theme.polarity = "light";
 ```
 
-Neovim is the one exception and uses Catppuccin Mocha.
+Neovim is the one exception for now and uses its built-in colours.
 
 ### Custom palettes
 
@@ -119,7 +119,7 @@ This works for `appearance`, `ghostty`, `lock`, `regreet`, `swaync`, `walker`, `
 | `mikoshi.theme.polarity` | `"dark"` (default) or `"light"` |
 | `mikoshi.network.enable` | NetworkManager |
 | `mikoshi.nixGarbageCollection.enable` | Weekly cleanup of old generations, plus extra cleanup when disk space runs low |
-| `mikoshi.nvf.enable` | Neovim, [below](#neovim) |
+| `mikoshi.neovim.enable` | Neovim, [below](#neovim) |
 | `mikoshi.tmux.enable` | tmux with `C-Space` prefix, vi keys and mouse |
 
 ### Desktop
@@ -182,25 +182,33 @@ Set any of these in your own config and your value wins.
 
 ## Neovim
 
-Neovim nightly, set as your editor and aliased to `vim`. Leader is **Space**, and a popup shows the available keys as you type.
+Neovim, set as your editor and aliased to `vi` and `vim`. Leader is **Space**, and a popup shows the available keys as you type. Try it without installing anything: `nix run github:szewczyk-bartosz/mikoshi#neovim`.
 
-It comes with fuzzy finding, a file tree, a symbol outline, autocompletion with snippets, git integration (including lazygit in a floating terminal) and a start screen. Language support, with completion, highlighting and formatting, is included for **Nix, Python, Rust, Java, JS/TS/TSX, CSS and HTML**.
+It comes with a fuzzy picker for files, text and symbols, [oil](https://github.com/stevearc/oil.nvim) for editing a directory like a buffer, a symbol outline, autocompletion with snippets, git integration (including lazygit in a floating terminal) and a start screen. Language support, with completion, highlighting and go-to-definition, is included for **Nix**.
 
-For NixOS option completion from any directory, point `mikoshi.nvf.nixdFlake` at your own flake.
+For NixOS option completion from any directory, point `mikoshi.neovim.nixdFlake` at your own flake.
 
 | Key | Action |
 |---|---|
 | `jk` (insert) | Escape |
-| `s` | Jump anywhere on screen |
-| `<leader>e` / `<leader>lo` | File tree / symbol outline |
-| `<F12>` | Floating terminal |
-| `<C-h/j/k/l>`, `<leader>sh` / `<leader>sv` | Move between / create splits |
-| `<Tab>` / `<S-Tab>`, `<leader>bq` | Next / previous / close buffer |
-| `<leader>ld` `lr` `li` `lt` | Definition / references / implementations / type |
-| `<leader>ln` `la` `lh` `lf` | Rename / code action / hover / format |
-| `<leader>dd` `dn` `dp` | Show / next / previous diagnostic |
-| `]c` / `[c`, `<leader>gs` `gp` `gb` | Next / previous change, stage / preview / blame |
-| `<leader>gco` `gct` `gcb` `gcn` | Merge conflict: ours / theirs / both / none |
+| `s` / `S` | Jump anywhere on screen / to a syntax node |
+| `<leader>ff` `fg` `fo` `fb` | Find files / search in files / recent files / open buffers |
+| `<leader>fr` `fh` `ft` | Resume the last search / help / every picker |
+| `<leader>fs` / `<leader>fS` | Symbols in this file / in the whole project |
+| `-` / `<leader>e` | Edit the current file's directory, in place / in a floating window |
+| `<leader>o` | Symbol outline |
+| `<leader>bq` | Close buffer |
+| `<F12>` / `<leader>gg` | Floating terminal / lazygit |
+| `<C-h/j/k/l>` | Move between splits, and between tmux panes |
+| `<leader>sh` / `<leader>sv` | Split horizontally / vertically |
+| `gd` `K` `grn` `gra` | Definition / hover / rename / code action |
+| `grr` `gri` `grt` `gO` | References / implementations / type definition / symbols |
+| `]d` / `[d`, `<C-s>` (insert) | Next / previous diagnostic, signature help |
+| `gcc`, `gc` + motion | Comment out |
+| `gsa` `gsd` `gsr` | Add / delete / replace surrounding brackets or quotes |
+| `]c` / `[c`, `<leader>gs` `gu` `gr` `gp` `gb` | Next / previous change; stage / undo stage / reset / preview / blame |
+| `<leader>gS` `gR`, `gdd` `gdp`, `gtb` `gtd` | Stage / reset file; diff file / project; toggle line blame / deleted lines |
+| `]x` / `[x`, `<leader>gco` `gct` `gcb` `gcn` | Next / previous merge conflict; ours / theirs / both / none |
 
 On the start screen: `f` find file, `r` recent files, `g` search in files.
 
@@ -210,7 +218,6 @@ On the start screen: `f` find file, `r` recent files, `g` search in files.
 - Fix windows collapsing onto one monitor after resume
 - Make the OBS option work on any GPU
 - A tidier home directory
-- Move the Neovim config from nvf to nixvim
 
 ## License
 

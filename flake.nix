@@ -3,10 +3,8 @@
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.11";
-    nvf.url = "github:NotAShelf/nvf";
-
-    neovim-nightly-overlay = {
-      url = "github:nix-community/neovim-nightly-overlay";
+    nixvim = {
+      url = "github:nix-community/nixvim/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
