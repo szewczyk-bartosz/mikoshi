@@ -38,7 +38,7 @@ in {
         {
           mikoshi = {
             hostName = config.networking.hostName;
-            inherit (cfg) nixdFlake;
+            inherit (cfg) jkEscape nixdFlake;
           };
         }
       ];
@@ -46,6 +46,7 @@ in {
   in {
     options.mikoshi.neovim = {
       enable = mkEnableTrue "Neovim, set as the default editor and aliased to vi and vim";
+      jkEscape = lib.mkEnableOption "jk in insert mode as Escape";
       nixdFlake = lib.mkOption {
         type = lib.types.nullOr lib.types.str;
         default = null;

@@ -1,39 +1,39 @@
 {lib, ...}: let
-  gs = mode: key: code: desc: {
+  lua = mode: key: code: desc: {
     inherit mode key;
-    action = lib.nixvim.mkRaw "function() require('gitsigns').${code} end";
+    action = lib.nixvim.mkRaw "function() ${code} end";
     options.desc = desc;
   };
+  gs = mode: key: code: lua mode key "require('gitsigns').${code}";
+  # in visual mode, stage/reset only the selected lines
+  range = "{ vim.fn.line('.'), vim.fn.line('v') }";
 in {
   plugins.gitsigns.enable = true;
 
   # the plugin's repo carries no licence, so nixpkgs marks it unfree
   nixpkgs.config.allowUnfreePackages = ["git-conflict.nvim"];
+  # its own keys: co / ct / cb / c0, ]x / [x
   plugins.git-conflict = {
     enable = true;
-    settings.default_mappings = {
-      ours = "<leader>gco";
-      theirs = "<leader>gct";
-      both = "<leader>gcb";
-      none = "<leader>gcn";
-      next = "]x";
-      prev = "[x";
-    };
+    settings.default_mappings = true;
   };
 
   keymaps = [
-    (gs "n" "]c" "nav_hunk('next')" "Next hunk")
-    (gs "n" "[c" "nav_hunk('prev')" "Previous hunk")
-    (gs "n" "<leader>gs" "stage_hunk()" "Stage hunk")
-    (gs "n" "<leader>gu" "undo_stage_hunk()" "Undo stage hunk")
-    (gs "n" "<leader>gr" "reset_hunk()" "Reset hunk")
-    (gs "n" "<leader>gp" "preview_hunk()" "Preview hunk")
-    (gs "n" "<leader>gb" "blame_line()" "Blame line")
-    (gs "n" "<leader>gS" "stage_buffer()" "Stage buffer")
-    (gs "n" "<leader>gR" "reset_buffer()" "Reset buffer")
-    (gs "n" "<leader>gdd" "diffthis()" "Diff this")
-    (gs "n" "<leader>gdp" "diffthis('~')" "Diff project")
-    (gs "n" "<leader>gtb" "toggle_current_line_blame()" "Toggle line blame")
-    (gs "n" "<leader>gtd" "toggle_deleted()" "Toggle deleted")
+    (lua "n" "<leader>gs" "Snacks.picker.git_status()" "Git status")
+    (lua "n" "<leader>gl" "Snacks.picker.git_log()" "Git log")
+    (lua "n" "<leader>gb" "Snacks.picker.git_log_line()" "Blame line (history)")
+
+    (gs "n" "]h" "nav_hunk('next')" "Next hunk")
+    (gs "n" "[h" "nav_hunk('prev')" "Previous hunk")
+    (gs "n" "<leader>ghs" "stage_hunk()" "Stage hunk")
+    (gs "n" "<leader>ghr" "reset_hunk()" "Reset hunk")
+    (gs "x" "<leader>ghs" "stage_hunk(${range})" "Stage lines")
+    (gs "x" "<leader>ghr" "reset_hunk(${range})" "Reset lines")
+    (gs "n" "<leader>ghS" "stage_buffer()" "Stage buffer")
+    (gs "n" "<leader>ghR" "reset_buffer()" "Reset buffer")
+    (gs "n" "<leader>ghu" "undo_stage_hunk()" "Undo stage hunk")
+    (gs "n" "<leader>ghp" "preview_hunk()" "Preview hunk")
+    (gs "n" "<leader>ghb" "blame_line({ full = true })" "Blame line")
+    (gs "n" "<leader>ghd" "diffthis()" "Diff this")
   ];
 }

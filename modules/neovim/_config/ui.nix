@@ -137,13 +137,14 @@ in {
         __unkeyed-1 = "<leader>${key}";
         inherit group;
       }) {
-        f = "find";
         b = "buffer";
-        s = "split";
+        c = "code";
+        f = "file/find";
         g = "git";
-        gc = "conflict";
-        gd = "diff";
-        gt = "toggle";
+        gh = "hunks";
+        s = "search";
+        u = "ui";
+        w = "windows";
       };
   };
 
@@ -154,22 +155,31 @@ in {
     (lua ["o" "x"] "R" "require('flash').treesitter_search()" "Treesitter search")
     (lua "c" "<C-s>" "require('flash').toggle()" "Toggle flash search")
 
-    (lua "n" "<leader>ff" "Snacks.picker.files()" "Files")
-    (lua "n" "<leader>fo" "Snacks.picker.recent()" "Recent files")
-    (lua "n" "<leader>fg" "Snacks.picker.grep()" "Grep")
+    (lua "n" "<leader><space>" "Snacks.picker.files()" "Find files")
+    (lua "n" "<leader>ff" "Snacks.picker.files()" "Find files")
+    (lua "n" "<leader>fr" "Snacks.picker.recent()" "Recent files")
+    (lua "n" "<leader>," "Snacks.picker.buffers()" "Buffers")
     (lua "n" "<leader>fb" "Snacks.picker.buffers()" "Buffers")
-    (lua "n" "<leader>fh" "Snacks.picker.help()" "Help")
-    (lua "n" "<leader>fr" "Snacks.picker.resume()" "Resume last search")
-    (lua "n" "<leader>ft" "Snacks.picker()" "All pickers")
-    (lua "n" "<leader>fs" "Snacks.picker.lsp_symbols()" "Document symbols")
-    (lua "n" "<leader>fS" "Snacks.picker.lsp_workspace_symbols()" "Workspace symbols")
-    (lua "n" "<leader>bq" "Snacks.bufdelete()" "Close buffer")
+    (lua "n" "<leader>/" "Snacks.picker.grep()" "Grep")
+    (lua "n" "<leader>sg" "Snacks.picker.grep()" "Grep")
+    (lua ["n" "x"] "<leader>sw" "Snacks.picker.grep_word()" "Grep word or selection")
+    (lua "n" "<leader>sh" "Snacks.picker.help()" "Help pages")
+    (lua "n" "<leader>sk" "Snacks.picker.keymaps()" "Keymaps")
+    (lua "n" "<leader>sR" "Snacks.picker.resume()" "Resume last picker")
+    (lua "n" "<leader>ss" "Snacks.picker.lsp_symbols()" "Document symbols")
+    (lua "n" "<leader>sS" "Snacks.picker.lsp_workspace_symbols()" "Workspace symbols")
+    (lua "n" "<leader>sd" "Snacks.picker.diagnostics()" "Workspace diagnostics")
+    (lua "n" "<leader>sD" "Snacks.picker.diagnostics_buffer()" "Buffer diagnostics")
+    (lua "n" "<leader>bd" "Snacks.bufdelete()" "Delete buffer")
 
     (bind "n" "-" "<Cmd>Oil<CR>" "Open parent directory")
-    (lua "n" "<leader>e" "require('oil').toggle_float()" "Files (oil)")
-    (bind "n" "<leader>o" "<Cmd>AerialToggle<CR>" "Symbol outline")
+    (lua "n" "<leader>e" "require('oil').toggle_float()" "Explorer (oil)")
+    (bind "n" "<leader>cs" "<Cmd>AerialToggle<CR>" "Symbol outline")
 
-    (lua ["n" "t"] "<F12>" "Snacks.terminal.toggle()" "Floating terminal")
+    # terminals send <C-/> as <C-_>
+    (lua ["n" "t"] "<C-/>" "Snacks.terminal.toggle()" "Terminal")
+    (lua ["n" "t"] "<C-_>" "Snacks.terminal.toggle()" "which_key_ignore")
+    (lua "n" "<leader>ft" "Snacks.terminal.toggle()" "Terminal")
     # snacks writes lazygit's theme into the cache dir but doesn't create it
     (lua "n" "<leader>gg" "vim.fn.mkdir(vim.fn.stdpath('cache'), 'p'); Snacks.lazygit()" "Lazygit")
   ];

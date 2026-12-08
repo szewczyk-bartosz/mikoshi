@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   cfg = config.mikoshi;
@@ -13,16 +14,24 @@
     if cfg.hostName == null
     then "vim.fn.hostname()"
     else toLuaObject cfg.hostName;
+  options = path: ''
+    string.format("(builtins.getFlake %s).nixosConfigurations.%q.options${path}", ${flake}, ${host})
+  '';
 in {
   plugins.treesitter.grammarPackages = [config.plugins.treesitter.package.builtGrammars.nix];
 
   lsp.servers.nixd = {
     enable = true;
     packageFallback = true;
-    config.settings.nixd.options.nixos.expr = lib.nixvim.mkRaw ''
-      string.format("(builtins.getFlake %s).nixosConfigurations.%q.options", ${flake}, ${host})
-    '';
+    config.settings.nixd.options = {
+      nixos.expr = lib.nixvim.mkRaw (options "");
+      home-manager.expr = lib.nixvim.mkRaw (options ".home-manager.users.type.getSubOptions []");
+    };
   };
+
+  plugins.conform-nvim.settings.formatters_by_ft.nix = ["alejandra"];
+  plugins.lint.lintersByFt.nix = ["statix" "deadnix"];
+  extraPackagesAfter = with pkgs; [alejandra statix deadnix];
 
   autoCmd = [
     {

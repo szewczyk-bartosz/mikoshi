@@ -49,33 +49,47 @@
       action = lib.nixvim.mkRaw "function() require('smart-splits').move_cursor_${dir}() end";
       options.desc = "Move to ${dir} split or tmux pane";
     };
-  in [
-    {
+  in
+    lib.optional config.mikoshi.jkEscape {
       mode = "i";
       key = "jk";
       action = "<Esc>";
+      options.desc = "Escape";
     }
-    {
-      mode = "t";
-      key = "<Esc>";
-      action = "<C-\\><C-n>";
-      options.desc = "Leave terminal mode";
-    }
-    {
-      mode = "n";
-      key = "<leader>sh";
-      action = "<C-w>s";
-      options.desc = "Split horizontally";
-    }
-    {
-      mode = "n";
-      key = "<leader>sv";
-      action = "<C-w>v";
-      options.desc = "Split vertically";
-    }
-    (move "<C-h>" "left")
-    (move "<C-j>" "down")
-    (move "<C-k>" "up")
-    (move "<C-l>" "right")
-  ];
+    ++ [
+      {
+        mode = "t";
+        key = "<Esc>";
+        action = "<C-\\><C-n>";
+        options.desc = "Leave terminal mode";
+      }
+      {
+        mode = "n";
+        key = "<leader>-";
+        action = "<C-w>s";
+        options.desc = "Split below";
+      }
+      {
+        mode = "n";
+        key = "<leader>|";
+        action = "<C-w>v";
+        options.desc = "Split right";
+      }
+      {
+        mode = "n";
+        key = "<leader>wd";
+        action = "<C-w>c";
+        options.desc = "Close window";
+      }
+      {
+        mode = "n";
+        key = "<leader>bb";
+        action = "<Cmd>e #<CR>";
+        options.desc = "Switch to other buffer";
+      }
+      (move "<C-h>" "left")
+      (move "<C-j>" "down")
+      (move "<C-k>" "up")
+      (move "<C-l>" "right")
+    ];
 }
