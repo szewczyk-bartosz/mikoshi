@@ -16,7 +16,7 @@ in {
           };
           palette = lib.mkOption {
             type = paletteSetType;
-            default = import ../palettes/purple-dream.nix;
+            default = import ../palettes/sage.nix;
             defaultText = lib.literalExpression "import ./_palette.nix";
             description = ''
               Global palette set. Every themed module's own `palette` option
