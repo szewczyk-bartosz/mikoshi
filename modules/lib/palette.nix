@@ -3,20 +3,18 @@
   lib,
   ...
 }: let
-  inherit (lib) mkOption types literalExpression;
-
-  hex = types.strMatching "#[0-9a-fA-F]{6}";
+  hex = lib.types.strMatching "#[0-9a-fA-F]{6}";
   colour = description:
-    mkOption {
+    lib.mkOption {
       type = hex;
       inherit description;
     };
   # a colour that falls back to `fallback` (a value) shown as `text` in the docs
   derived = description: fallback: text:
-    mkOption {
+    lib.mkOption {
       type = hex;
       default = fallback;
-      defaultText = literalExpression text;
+      defaultText = lib.literalExpression text;
       inherit description;
     };
 
@@ -56,38 +54,28 @@
   # The fields above plus any from paletteExtensions, which get the variant's
   # polarity ("dark" or "light") as a module argument for their fallbacks.
   paletteType = polarity:
-    types.submoduleWith {
+    lib.types.submoduleWith {
       shorthandOnlyDefinesConfig = true;
       modules = [basePalette {_module.args.polarity = polarity;}] ++ config.paletteExtensions;
     };
 
   # A palette may define only the polarities it supports.
-  paletteSetType = types.submodule {
+  paletteSetType = lib.types.submodule {
     options = lib.genAttrs ["dark" "light"] (polarity:
-      mkOption {
-        type = types.nullOr (paletteType polarity);
+      lib.mkOption {
+        type = lib.types.nullOr (paletteType polarity);
         default = null;
         description = "The ${polarity} variant, or null if this palette has none.";
       });
   };
 in {
-  options.paletteExtensions = mkOption {
-    type = types.listOf types.deferredModule;
+  options.paletteExtensions = lib.mkOption {
+    type = lib.types.listOf lib.types.deferredModule;
     default = [];
     description = "Modules adding fields to every palette.";
   };
 
   config.flake.lib.derived = derived;
-
-  config.flake.lib.hmFor = users: module:
-    lib.genAttrs users (_: {imports = [module];});
-
-  config.flake.lib.mkEnableTrue = description:
-    lib.mkOption {
-      type = types.bool;
-      default = true;
-      inherit description;
-    };
 
   # Only the base palette's own colours: nested sections, and fields added by
   # paletteExtensions, would break or clutter the gtk colours
@@ -102,10 +90,10 @@ in {
 
   # per-module palette option, defaulting to the global one
   config.flake.lib.paletteOption = global:
-    mkOption {
+    lib.mkOption {
       type = paletteSetType;
       default = global;
-      defaultText = literalExpression "config.mikoshi.meta.theme.palette";
+      defaultText = lib.literalExpression "config.mikoshi.meta.theme.palette";
       description = "Palette for this module. Defaults to the global palette; may define only one polarity, but must define the one mikoshi.meta.theme.polarity selects.";
     };
 
