@@ -155,13 +155,19 @@ in {
     '';
   in {
     options.mikoshi.wm.sway = {
-
       palette = paletteOption config.mikoshi.meta.theme.palette;
       enable = mkEnableTrue "sway, mikoshi's window manager";
-      capsAsCtrl = lib.mkOption {
-        type = lib.types.bool;
-        default = false;
-        description = "Make capslock behave as the ctrl key";
+      input = {
+        capsAsCtrl = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "Make capslock behave as the ctrl key";
+        };
+        mainMod = lib.mkOption {
+          type = lib.types.str;
+          default = false;
+          description = "Make capslock behave as the ctrl key";
+        };
       };
       wallpaper = lib.mkOption {
         type = lib.types.nullOr lib.types.path;
@@ -332,7 +338,7 @@ in {
         }
         input type:keyboard {
             xkb_layout ${lib.concatStringsSep "," osConfig.mikoshi.meta.keyboardLayouts}
-            xkb_options grp:win_space_toggle${lib.optionalString osConfig.mikoshi.wm.sway.capsAsCtrl ",ctrl:nocaps"}
+            xkb_options grp:win_space_toggle${lib.optionalString osConfig.mikoshi.wm.sway.input.capsAsCtrl ",ctrl:nocaps"}
         }
 
         focus_follows_mouse yes
