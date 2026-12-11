@@ -89,7 +89,7 @@ in {
         modules-left = ["custom/desktops" "sway/window"];
         modules-center = ["clock"];
         modules-right =
-          ["pulseaudio" "tray"]
+          ["pulseaudio" "tray" "sway/language"]
           ++ lib.optionals osConfig.mikoshi.waybar.battery.enable ["battery"]
           ++ ["custom/power"];
 
@@ -101,6 +101,12 @@ in {
         };
 
         "sway/window".max-length = 50;
+
+        "sway/language" = {
+          format = "{short}";
+          on-click = "swaymsg input type:keyboard xkb_switch_layout next";
+          hide-single-layout = true;
+        };
 
         clock = {
           format = "{:%H:%M  %a %d %b}";
@@ -153,6 +159,8 @@ in {
           #custom-desktops { padding: 0 10px; }
 
           #window { padding: 0 8px; color: @muted; }
+
+          #language {min-width: 24px;}
 
           #clock,
           #pulseaudio,
