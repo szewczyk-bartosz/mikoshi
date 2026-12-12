@@ -38,4 +38,17 @@
 
   # needs prettier-plugin-astro, which comes from the project
   plugins.conform-nvim.settings.formatters_by_ft.astro = ["prettier"];
+
+  autoCmd = [
+    {
+      event = "FileType";
+      pattern = "astro";
+      callback = lib.nixvim.mkRaw ''
+        function()
+          vim.opt_local.tabstop = 2
+          vim.opt_local.shiftwidth = 2
+        end
+      '';
+    }
+  ];
 }

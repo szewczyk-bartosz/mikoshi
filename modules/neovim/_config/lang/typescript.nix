@@ -5,10 +5,10 @@
   ...
 }: let
   inlayHints = {
-    parameterNames.enabled = "literals";
+    parameterNames.enabled = "none";
     parameterTypes.enabled = true;
     propertyDeclarationTypes.enabled = true;
-    functionLikeReturnTypes.enabled = true;
+    functionLikeReturnTypes.enabled = false;
     enumMemberValues.enabled = true;
   };
   # run the current file in node (which runs .ts itself from node 23.6), or
@@ -108,4 +108,17 @@ in {
 
   # vitest from the project's node_modules
   plugins.neotest.adapters.vitest.enable = true;
+
+  autoCmd = [
+    {
+      event = "FileType";
+      pattern = ["typescript" "typescriptreact"];
+      callback = lib.nixvim.mkRaw ''
+        function()
+          vim.opt_local.tabstop = 2
+          vim.opt_local.shiftwidth = 2
+        end
+      '';
+    }
+  ];
 }

@@ -1,4 +1,8 @@
-{config, ...}: {
+{
+  config,
+  lib,
+  ...
+}: {
   # servers and formatter fallbacks are shared with ./typescript.nix
   plugins.treesitter.grammarPackages = [config.plugins.treesitter.package.builtGrammars.javascript];
 
@@ -12,4 +16,17 @@
     javascript = web;
     javascriptreact = web;
   };
+
+  autoCmd = [
+    {
+      event = "FileType";
+      pattern = ["javascript" "javascriptreact"];
+      callback = lib.nixvim.mkRaw ''
+        function()
+          vim.opt_local.tabstop = 2
+          vim.opt_local.shiftwidth = 2
+        end
+      '';
+    }
+  ];
 }

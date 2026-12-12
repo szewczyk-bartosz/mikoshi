@@ -3,10 +3,7 @@
   lib,
   ...
 }: {
-  plugins.treesitter = {
-    grammarPackages = [config.plugins.treesitter.package.builtGrammars.python];
-    indent.disable = ["python"];
-  };
+  plugins.treesitter.grammarPackages = [config.plugins.treesitter.package.builtGrammars.python];
 
   # types
   lsp.servers.basedpyright = {

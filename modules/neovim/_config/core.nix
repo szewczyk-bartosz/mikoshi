@@ -58,7 +58,6 @@
   plugins.treesitter = {
     enable = true;
     highlight.enable = true;
-    indent.enable = true;
     # each language file adds its own grammars
     grammarPackages = with config.plugins.treesitter.package.builtGrammars; [
       bash

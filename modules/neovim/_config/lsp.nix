@@ -84,10 +84,12 @@ in {
           if #vim.lsp.get_clients({ bufnr = buf, name = "eslint" }) > 0 then
             vim.api.nvim_buf_call(buf, function() vim.cmd("LspEslintFixAll") end)
           end
-          -- prettier only runs on save in projects that use it (a config, or
-          -- prettier in node_modules); <leader>cf uses it anywhere
+          -- for these, prettier only runs on save in projects that use it (a
+          -- config, or prettier in node_modules); <leader>cf uses it anywhere.
+          -- JS/TS/JSX/TSX/Astro always format on save
+          local prettier_ft = { markdown = true, yaml = true, json = true, html = true, css = true }
           local conform = require("conform")
-          local prettier = vim.iter(conform.list_formatters_to_run(buf)):any(function(f)
+          local prettier = prettier_ft[vim.bo[buf].filetype] and vim.iter(conform.list_formatters_to_run(buf)):any(function(f)
             return f.name == "prettier"
           end)
           if prettier and not vim.fs.root(buf, function(name, path)
@@ -110,6 +112,8 @@ in {
   };
 
   plugins.lint.enable = true;
+
+  diagnostic.settings.virtual_text = true;
 
   # everything else uses neovim's own LSP keys (K, grn, gra, grr, gri, grt, gO, ]d, [d)
   lsp.keymaps = [
