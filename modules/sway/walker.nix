@@ -20,6 +20,14 @@ in {
     config = lib.mkIf cfg.enable {
       home-manager.users = hmFor config.mikoshi.meta.users hmClass.walker;
 
+      system.userActivationScripts = {
+        restartLauncher = {
+          text = ''
+            ${config.systemd.package}/bin/systemctl --user try-restart elephant.service walker.service
+          '';
+        };
+      };
+
       environment.systemPackages = with pkgs; [
         # elephant's clipboard provider watches via wl-paste, sizes images via identify
         wl-clipboard
