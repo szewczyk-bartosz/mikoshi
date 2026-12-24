@@ -2,7 +2,16 @@
   lib,
   config,
   ...
-}: {
+}: let
+  simplePlugins = ["oil" "fzf-lua" "which-key"];
+in {
+  plugins =
+    lib.genAttrs simplePlugins (name: {enable = true;});
+  # {
+  #   oil.enable = true;
+  #   fzf-lua.enable = true;
+  #   which-key.enable = true;
+  # };
   viAlias = false;
   vimAlias = false;
 
