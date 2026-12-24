@@ -1,13 +1,11 @@
-# The Mikoshi colourscheme, generated from the palette as colors/mikoshi.lua.
-# Each group gets its colour from one place; everything else links to these.
 {
   config,
   lib,
-  mikoshiLib,
+  flake,
   ...
 }: let
   inherit (config.mikoshi) polarity;
-  p = mikoshiLib.resolvePalette "mikoshi.neovim" config.mikoshi.palette polarity;
+  p = flake.lib.resolvePalette "mikoshi.neovim" config.mikoshi.palette polarity;
   c = p.code;
   t = p.terminal;
 
@@ -120,7 +118,7 @@
     Added.fg = t.normal.green;
     Changed.fg = t.normal.yellow;
     Removed.fg = t.normal.red;
-    DiffAdd.bg = mix t.normal.green p.base 0.25;
+    flake.libDiffAdd.bg = mix t.normal.green p.base 0.25;
     DiffChange.bg = mix t.normal.yellow p.base 0.15;
     DiffText.bg = mix t.normal.yellow p.base 0.35;
     DiffDelete = on t.normal.red (mix t.normal.red p.base 0.2);
@@ -171,9 +169,9 @@
 
   groups =
     lib.concatMapAttrs (role: names: lib.genAttrs names (_: {fg = c.${role};})) syntax
-    // ui // diagnostics // spelling // diff // plugins;
+    // ui; # // diagnostics // spelling // diff // plugins;
   # :terminal and lazygit get ghostty's colours, in the same order
-  ansi = map (slot: t.normal.${slot}) mikoshiLib.ansiSlots ++ map (slot: t.bright.${slot}) mikoshiLib.ansiSlots;
+  ansi = map (slot: t.normal.${slot}) flake.lib.ansiSlots ++ map (slot: t.bright.${slot}) flake.lib.ansiSlots;
 in {
   opts.background = polarity;
   colorscheme = "mikoshi";

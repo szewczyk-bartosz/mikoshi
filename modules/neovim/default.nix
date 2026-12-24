@@ -1,13 +1,14 @@
 {
   inputs,
   config,
+  self,
   ...
 }: let
-  inherit (config.flake.lib) mkEnableTrue paletteOption;
+  inherit (self.lib) mkEnableTrue paletteOption;
   nixvimModule = config.flake.modules.nixvim.neovim;
-  nixvimConfigurations = config.flake.nixvimConfigurations;
 in {
   imports = [inputs.nixvim.flakeModules.default];
+  _module.args.flake = self;
 
   # `nix run .#neovim` launches the editor with mikoshi's defaults,
   # `nix flake check` builds it and starts it once
@@ -17,14 +18,15 @@ in {
   };
 
   flake.modules.nixvim.neovim = {
-    imports = [./_config];
-    _module.args.mikoshiLib = config.flake.lib;
+    imports = [(self.inputs.import-tree ./_config)];
+    _module.args = {
+      flake = self;
+    };
   };
 
   perSystem = {system, ...}: {
     nixvimConfigurations.neovim = inputs.nixvim.lib.evalNixvim {
       inherit system;
-      # mikoshi's own nixpkgs, which the flake input already follows
       modules = [nixvimModule {nixpkgs.source = inputs.nixpkgs;}];
     };
   };
@@ -36,7 +38,7 @@ in {
     ...
   }: let
     cfg = config.mikoshi.neovim;
-    neovim = nixvimConfigurations.${pkgs.stdenv.hostPlatform.system}.neovim.extendModules {
+    neovim = self.neovim.${pkgs.stdenv.hostPlatform.system}.extendModules {
       modules = [
         {
           mikoshi = {
