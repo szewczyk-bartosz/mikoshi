@@ -3,7 +3,7 @@
   config,
   ...
 }: let
-  simplePlugins = ["oil" "fzf-lua" "which-key"];
+  simplePlugins = ["oil" "fzf-lua" "which-key" "lazygit"];
 in {
   plugins =
     lib.genAttrs simplePlugins (name: {enable = true;});
@@ -73,6 +73,11 @@ in {
       options.desc = "Escape";
     }
     ++ [
+      {
+        mode = "n";
+        key = "<leader>gg";
+        action = "<cmd>LazyGit<CR>";
+      }
       {
         mode = "t";
         key = "<Esc>";
