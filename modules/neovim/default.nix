@@ -38,12 +38,11 @@ in {
     ...
   }: let
     cfg = config.mikoshi.neovim;
-    neovim = self.neovim.${pkgs.stdenv.hostPlatform.system}.extendModules {
+    neovim = self.nixvimConfigurations.${pkgs.stdenv.hostPlatform.system}.neovim.extendModules {
       modules = [
         {
           mikoshi = {
-            hostName = config.networking.hostName;
-            inherit (cfg) jkEscape nixdFlake palette;
+            inherit (cfg) jkEscape palette;
             polarity = config.mikoshi.meta.theme.polarity;
           };
         }

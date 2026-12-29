@@ -118,7 +118,7 @@
     Added.fg = t.normal.green;
     Changed.fg = t.normal.yellow;
     Removed.fg = t.normal.red;
-    flake.libDiffAdd.bg = mix t.normal.green p.base 0.25;
+    DiffAdd.bg = mix t.normal.green p.base 0.25;
     DiffChange.bg = mix t.normal.yellow p.base 0.15;
     DiffText.bg = mix t.normal.yellow p.base 0.35;
     DiffDelete = on t.normal.red (mix t.normal.red p.base 0.2);
