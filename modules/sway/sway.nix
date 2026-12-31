@@ -337,7 +337,8 @@ in {
             pointer_accel 0
         }
         input type:keyboard {
-            xkb_layout ${lib.concatStringsSep "," osConfig.mikoshi.meta.keyboardLayouts}
+            xkb_layout ${lib.concatMapStringsSep "," (x: x.layout) osConfig.mikoshi.meta.keyboardLayouts}
+            xkb_variant ${lib.concatMapStringsSep "," (x: x.variant) osConfig.mikoshi.meta.keyboardLayouts}
             xkb_options grp:win_space_toggle${lib.optionalString osConfig.mikoshi.wm.sway.input.capsAsCtrl ",ctrl:nocaps"}
         }
 

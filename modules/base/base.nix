@@ -39,7 +39,7 @@ in {
       i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
       time.timeZone = lib.mkDefault "Europe/London";
       services.xserver.xkb.layout = lib.mkDefault (
-        lib.concatStringsSep "," config.mikoshi.meta.keyboardLayouts
+        lib.concatMapStringsSep "," (x: x.layout) config.mikoshi.meta.keyboardLayouts
       );
     };
   };

@@ -33,9 +33,23 @@ in {
           description = "Users to configure via home-manager on this host";
         };
         keyboardLayouts = lib.mkOption {
-          default = ["gb"];
-          type = lib.types.listOf lib.types.str;
-          description = "the keyboard layouts to set";
+          type = lib.types.listOf (lib.types.submodule {
+            options = {
+              layout = lib.mkOption  {
+                type = lib.types.str;
+                example = "pl";
+                description = "The XKB layout name";
+              };
+              variant = lib.mkOption {
+                type = lib.types.str;
+                default = "";
+                example = "phonetic";
+                description = "XKB variant to set, empty byu default";
+              };
+            };
+          });
+          default = [{layout = "gb"; }];
+          description = "the keyboard layouts to set, in switching order";
         };
       };
     };
